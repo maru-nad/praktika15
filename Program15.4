@@ -1,0 +1,40 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp32
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            List<object> allPlayers = new List<object>
+            {
+                new Warrior("l"),
+                new Mage("k"),
+                new Warrior("c"),
+                new Mage("p")
+            };
+
+            Console.WriteLine("--- Все, кто умеет атаковать ---");
+            foreach (var player in allPlayers)
+            {
+                if (player is Attack attacker)
+                {
+                    attacker.Attack();
+                }
+            }
+
+            Console.WriteLine("n--- Только те, кто умеет лечить ---");
+            foreach (var player in allPlayers)
+            {
+                if (player is Health healer)
+                {
+                    healer.Heal();
+                }
+            }
+        }
+    }
+}

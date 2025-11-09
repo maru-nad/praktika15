@@ -1,0 +1,29 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp33
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Account account1 = new Account("1234567890", 50000);
+            Account account2 = new Account("0987654321", 1000); 
+            double transferAmount = 15000;
+            Console.WriteLine($"\nПопытка перевода {transferAmount:C} со счета {account1.AccountNumber} на счет {account2.AccountNumber}...");
+            account1.TransferTo(account2, transferAmount);
+            Console.WriteLine("\n--- Дополнительные демонстрации ---");
+            double tooMuchAmount = 6000;
+            Console.WriteLine($"\nПопытка перевода {tooMuchAmount:C} со счета {account1.AccountNumber} на счет {account2.AccountNumber}...");
+            account1.TransferTo(account2, tooMuchAmount);
+            Console.WriteLine($"\nПопытка перевода {500.00m:C} со счета {account1.AccountNumber} на тот же счет {account1.AccountNumber}...");
+            account1.TransferTo(account1, 500);
+            Console.WriteLine($"\nПопытка внести отрицательную сумму на счет {account2.AccountNumber}...");
+            account2.Deposit(-100);
+
+        }
+    }
+}

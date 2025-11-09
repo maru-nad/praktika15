@@ -1,0 +1,60 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp31
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            List<object> storeItems = new List<object>();
+
+            storeItems.Add(new Phone("iPhone 17", 120000, 24));
+            storeItems.Add(new Laptop("MacBook Pro", 250000));
+            storeItems.Add(new Phone("Samsung Galaxy S24", 100000, 12));
+            storeItems.Add(new Laptop("Huawei", 220000));
+            storeItems.Add(new Phone("Xiaomi Redmi 13", 35000, 12));
+            double totalCost = 0;
+
+            Console.WriteLine("--- Информация о товарах в магазине ---");
+
+            foreach (var item in storeItems)
+            {
+                if (item is Price priceItem)
+                {
+                    double currentPrice = priceItem.GetPrice();
+                    totalCost += currentPrice; 
+                    if (item is Phone phone) 
+                    {
+                        phone.DisplayInfo();
+                    }
+                    else if (item is Laptop laptop)
+                    {
+                        laptop.DisplayInfo();
+                    }
+                    else 
+                    {
+                        Console.WriteLine($"Товар (Цена: {currentPrice:C})");
+                    }
+                }
+
+                if (item is Warranty warrantyItem)
+                {
+                    int warrantyPeriod = warrantyItem.GetWarrantyPeriodMonths();
+                    if (item is Phone phoneWithWarranty)
+                    {
+                        Console.WriteLine($"  -> Гарантия: {warrantyPeriod} месяцев для {phoneWithWarranty.Model}");
+                    }
+                    else 
+                    {
+                        Console.WriteLine($"  -> Гарантия: {warrantyPeriod} месяцев.");
+                    }
+                }
+              
+            }
+        }
+    }
+}
